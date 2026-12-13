@@ -626,6 +626,26 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
 .up-price{font-family:var(--font-title);font-size:1.35rem;color:var(--primary);font-weight:900;}
 .up-price small{font-size:.7rem;color:var(--gray);font-weight:400;}
 .up-desc{font-size:.74rem;color:rgba(245,240,232,.7);line-height:1.7;}
+/* ══ 매장 도면 ══ */
+.fmap-wrap{margin-top:44px;}
+.fmap-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;}
+.fmap-title{font-family:var(--font-title);font-size:1.25rem;color:var(--cream);font-weight:700;}
+.fmap-title small{display:block;font-family:inherit;font-size:.72rem;color:var(--gray);font-weight:400;margin-top:4px;}
+.fmap-tabs{display:flex;gap:6px;}
+.fmap-tab{font-size:.78rem;padding:8px 16px;border-radius:20px;border:1px solid rgba(200,168,75,.35);background:transparent;color:var(--cream);cursor:pointer;}
+.fmap-tab.on{background:var(--primary);color:#1a1208;font-weight:700;border-color:var(--primary);}
+.fmap-search{display:flex;gap:6px;margin-bottom:12px;}
+.fmap-search input{flex:1;max-width:240px;background:rgba(255,255,255,.05);border:1px solid rgba(200,168,75,.3);border-radius:8px;padding:9px 12px;color:var(--cream);font-size:.85rem;}
+.fmap-search button{background:rgba(200,168,75,.18);border:1px solid rgba(200,168,75,.4);color:var(--primary-lt);border-radius:8px;padding:0 14px;font-size:.8rem;cursor:pointer;}
+.fmap-msg{font-size:.78rem;color:var(--primary-lt);align-self:center;}
+.fmap-box{background:#0d0c10;border:1px solid rgba(200,168,75,.2);border-radius:14px;padding:10px;overflow-x:auto;}
+.fmap-box svg{display:block;width:100%;min-width:720px;height:auto;}
+.fmap-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:.76rem;color:rgba(245,240,232,.85);}
+.fmap-legend span{display:inline-flex;align-items:center;gap:6px;}
+.fmap-legend i{display:inline-block;width:13px;height:13px;border-radius:3px;}
+.fmap-hint{font-size:.7rem;color:var(--gray);margin-top:8px;}
+@keyframes seatPulse{0%,100%{opacity:1}50%{opacity:.35}}
+.seat-hit rect{stroke:#fff!important;stroke-width:2.5!important;animation:seatPulse 1s ease-in-out 4;}
 .room-note{margin-top:28px;padding:16px 18px;background:rgba(200,168,75,.05);border:1px solid rgba(200,168,75,.18);border-radius:10px;font-size:.8rem;color:rgba(245,240,232,.8);line-height:1.9;}
 </style>
   <script type="text/javascript" src="https://ua.talk.naver.com/dist/sdk.js"></script>
@@ -777,6 +797,23 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
       </div>
       <div class="room-grid" id="roomGrid">
         <!-- JS로 렌더링 -->
+      </div>
+      <div class="fmap-wrap" id="fmap">
+        <div class="fmap-head">
+          <div class="fmap-title">🗺️ 매장 도면<small>번호로 내 자리를 찾고, 자리별 모니터를 확인하시옵소서</small></div>
+          <div class="fmap-tabs">
+            <button class="fmap-tab on" data-mode="zone" onclick="setMapMode('zone')">📍 자리 찾기</button>
+            <button class="fmap-tab" data-mode="mon" onclick="setMapMode('mon')">🖥️ 모니터 보기</button>
+          </div>
+        </div>
+        <div class="fmap-search">
+          <input id="seatQ" inputmode="numeric" placeholder="자리 번호 (예: 253)" onkeydown="if(event.key==='Enter')findSeat()">
+          <button onclick="findSeat()">찾기</button>
+          <span class="fmap-msg" id="seatMsg"></span>
+        </div>
+        <div class="fmap-box"><svg id="floorSvg" viewBox="350 76 970 548" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Noto Sans KR',sans-serif"></svg></div>
+        <div class="fmap-legend" id="fmapLegend"></div>
+        <div class="fmap-hint">※ 안내용 도면이라 실제 배치와 조금 다를 수 있사옵니다 · 휴대폰에서는 옆으로 밀어 보시옵소서</div>
       </div>
       <div class="room-note">
         🔇 룸 칸막이는 유리 대신 <strong>금속 메쉬</strong>로 만들어 답답하지 않고 환기가 잘 되옵니다 · 룸마다 문이 있사옵니다<br>
@@ -1273,12 +1310,108 @@ const DATA = {
 ══════════════════════════════════════ */
 function renderAll() {
   renderRooms();
+  drawFloor();
   renderFacility();
   renderMenu();
   renderTicket();
   renderSitcom('all');
   renderEvents();
   renderReviews();
+}
+
+
+// ══ 매장 도면 ══
+const FLOOR = (()=>{
+  const W=34,H=24, seats=[];
+  const add=(n,x,y,zone)=>seats.push({n:String(n).padStart(3,'0'),x,y,zone});
+  // 팀룸 611~656 (5방 x 6석)
+  [445,488,531,575,618].forEach((x,i)=>[86,111,135,159,183,207].forEach((y,j)=>add(600+(i+1)*10+j+1,x,y,'team')));
+  // 4인룸 411~464 (6방 x 4석)
+  [[86,46],[115,45],[144,44],[172,43],[201,42],[230,41]].forEach(([y,r])=>[701,735,769,803].forEach((x,k)=>add(r*10+k+1,x,y,'four')));
+  // 3인룸 311~396 (34x 위쪽은 흡연실)
+  const c3=[[869,31],[907,32],[946,33],[984,34],[1023,35],[1061,36],[1099,37],[1138,38],[1176,39]];
+  c3.forEach(([x,c])=>{ if(c!==34)[86,111,135].forEach((y,j)=>add(c*10+j+1,x,y,'three')); [177,201,225].forEach((y,j)=>add(c*10+j+4,x,y,'three')); });
+  // 1인 VIP룸 101~111
+  [[101,526,414],[102,586,414],[103,642,414],[104,728,314],[105,728,359],[106,728,407],[107,786,314],[108,786,359],[109,786,407],[110,869,266],[111,869,297]].forEach(([n,x,y])=>add(n,x,y,'vip'));
+  // 공용석 001~096
+  [[927,0,7],[970,1,6],[1004,2,7],[1047,3,7],[1081,4,7],[1123,5,6],[1158,6,7],[1200,7,7],[1234,8,7],[1277,9,6]].forEach(([x,c,cnt])=>{for(let j=0;j<cnt;j++)add(c*10+j+1,x,266+j*24,'open');});
+  // 2인 커플룸 201~266 (방당 2석)
+  [526,620,656,759,795,927,1013,1049,1143,1179,1277].forEach((x,i)=>[462,486,515,539,568,592].forEach((y,j)=>add(201+i*6+j,x,y,'two')));
+  const marks=[
+    {x:361,y:86,w:72,h:199,t:'OTT룸',sub:'501~507',zone:'ott'},
+    {x:663,y:86,w:34,h:168,t:'흡연실',v:1},
+    {x:984,y:86,w:34,h:73,t:'흡연실',v:1},
+    {x:1219,y:86,w:91,h:115,t:'화장실 · 엘리베이터'},
+    {x:1219,y:213,w:91,h:24,t:'무인기2'},
+    {x:361,y:314,w:75,h:26,t:'무인기1'},
+    {x:361,y:342,w:75,h:25,t:'OTT 무인기'},
+    {x:534,y:314,w:191,h:93,t:'주방 · 카운터'},
+    {x:869,y:328,w:34,h:105,t:'셀프바',v:1,hot:1},
+    {x:869,y:462,w:56,h:153,t:'흡연실',v:1},
+    {x:438,y:314,w:77,h:301,t:'계단',sub:'주출입구 ↑',hot:1}
+  ];
+  return {W,H,seats,marks};
+})();
+const ZONE={
+  open:{c:'#2563eb',l:'공용석 1~96'},
+  vip:{c:'#c8a84b',l:'1인 VIP룸 101~111'},
+  two:{c:'#db2777',l:'2인 커플룸 201~266'},
+  three:{c:'#ea7a1a',l:'3인룸 311~396'},
+  four:{c:'#16a34a',l:'4인룸 411~464'},
+  team:{c:'#7c3aed',l:'팀룸 611~656'},
+  ott:{c:'#475569',l:'OTT룸 501~507'}
+};
+const BENQ=n=>{const v=+n;return v>=81&&v<=96;};
+const MON={
+  xiaomi:{c:'#c8a84b',l:'샤오미 27" QHD 180Hz Mini LED 듀얼 (1인 VIP룸)'},
+  lg32:{c:'#2563eb',l:'LG 32" QHD 144Hz (공용석)'},
+  benq:{c:'#ec4899',l:'벤큐 27" FHD 240Hz (공용석 81~96)'},
+  lg27:{c:'#16a34a',l:'LG 27" FHD 240Hz (2·3·4인룸 · 팀룸)'},
+  tv:{c:'#7c3aed',l:'65" 미니LED TV (OTT룸)'}
+};
+const monOf=s=>s.zone==='vip'?'xiaomi':s.zone==='open'?(BENQ(s.n)?'benq':'lg32'):s.zone==='ott'?'tv':'lg27';
+let mapMode='zone';
+function drawFloor(hit){
+  const svg=document.getElementById('floorSvg'); if(!svg) return;
+  const {W,H,seats,marks}=FLOOR; let o='';
+  o+=`<rect x="350" y="76" width="970" height="548" fill="#0d0c10"/>`;
+  marks.forEach(m=>{
+    const isOtt=m.zone==='ott', fill=isOtt?(mapMode==='mon'?MON.tv.c:ZONE.ott.c):(m.hot?'#2a2418':'#1c1b22');
+    o+=`<rect x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" rx="4" fill="${fill}" stroke="${m.hot?'#c8a84b':'#3a3946'}" stroke-width="1.2"/>`;
+    const cx=m.x+m.w/2, cy=m.y+m.h/2;
+    if(m.v){ [...m.t].forEach((ch,i,a)=>o+=`<text x="${cx}" y="${cy-(a.length-1)*7+i*14+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#d9d4c7">${ch}</text>`); }
+    else { o+=`<text x="${cx}" y="${cy+(m.sub?-3:4)}" text-anchor="middle" font-size="${m.t.length>8?10:(m.w>80?12:10)}" font-weight="700" fill="${m.hot?'#e8c96a':'#d9d4c7'}">${m.t}</text>`;
+      if(m.sub) o+=`<text x="${cx}" y="${cy+12}" text-anchor="middle" font-size="10" fill="#e8c96a">${m.sub}</text>`; }
+  });
+  seats.forEach(s=>{
+    const col=mapMode==='zone'?ZONE[s.zone].c:MON[monOf(s)].c, isHit=hit&&hit===s.n;
+    o+=`<g class="${isHit?'seat-hit':''}" id="seat-${s.n}"><rect x="${s.x+1}" y="${s.y+1}" width="${W-2}" height="${H-2}" rx="3" fill="${col}" fill-opacity="${hit&&!isHit?.6:.92}" stroke="#0d0c10" stroke-width="1"/>`
+     + `<text x="${s.x+W/2}" y="${s.y+H/2+4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${s.n}</text></g>`;
+  });
+  if(hit){const h=seats.find(x=>x.n===hit); if(h){const cx=h.x+W/2, cy=h.y+H/2;
+    o+=`<circle cx="${cx}" cy="${cy}" r="24" fill="none" stroke="#fff" stroke-width="3"><animate attributeName="r" values="18;30;18" dur="1.2s" repeatCount="5"/></circle>`
+     +`<rect x="${cx-26}" y="${h.y-30}" width="52" height="20" rx="10" fill="#fff"/><text x="${cx}" y="${h.y-16}" text-anchor="middle" font-size="11" font-weight="800" fill="#111">여기!</text>`;}}
+  svg.innerHTML=o;
+  const L=mapMode==='zone'?ZONE:MON;
+  document.getElementById('fmapLegend').innerHTML=Object.values(L).map(v=>`<span><i style="background:${v.c}"></i>${v.l}</span>`).join('')
+    + (mapMode==='zone'?'<span><i style="background:#2a2418;border:1px solid #c8a84b"></i>입구 · 셀프바</span>':'');
+}
+function setMapMode(m){
+  mapMode=m;
+  document.querySelectorAll('.fmap-tab').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
+  drawFloor(window._seatHit);
+}
+function findSeat(){
+  const raw=(document.getElementById('seatQ').value||'').trim(), q=raw.replace(/\D/g,''), msg=document.getElementById('seatMsg');
+  if(!q){msg.textContent=raw?'자리 번호(숫자)를 넣어 주시옵소서':'';window._seatHit=null;drawFloor();return;}
+  const n=q.padStart(3,'0');
+  if(+q>=501&&+q<=507){window._seatHit=null;drawFloor();msg.textContent='OTT룸은 입구 왼쪽 벽면에 있사옵니다 (별도 관리)';return;}
+  const s=FLOOR.seats.find(x=>x.n===n);
+  if(!s){msg.textContent='그런 번호의 자리는 없사옵니다';window._seatHit=null;drawFloor();return;}
+  window._seatHit=n; drawFloor(n);
+  const mon=MON[monOf(s)].l.split(' (')[0];
+  msg.textContent=`${+q}번 · ${s.zone==='vip'?'1인 VIP룸':ZONE[s.zone].l.replace(/ \d.*$/,'')} · ${mon}`;
+  const el=document.getElementById('seat-'+n); if(el&&el.scrollIntoView) el.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
 }
 
 function renderRooms() {
