@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>오빠피씨방</title>
+<title>오빠피씨방 · 오빠PC에서 만나요 | 부평 룸 80개 PC방</title>
+<meta name="description" content="부평 번화가 오빠피씨방이 500평 규모(기존 매장의 4배)로 이전했습니다. 전국 최대 룸 80개 · 249석 · 무한리필 음료 4,000원 · OTT 9채널 무료 · 인천 부평구 부평문화로80번길 16 스타빠루뚜 지하1층">
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;700;900&family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 /* ══════════════════════════════════════
@@ -257,6 +258,7 @@ h2 em{font-style:normal;color:var(--primary);}
   cursor:pointer;transition:all .3s;
 }
 .prev-card:hover{background:var(--bg3);border-color:rgba(200,168,75,.3);}
+@media(max-width:600px){.preview-grid{grid-template-columns:repeat(2,1fr);}.prev-card{padding:20px 16px;}}
 .prev-icon{font-size:1.6rem;margin-bottom:12px;display:block;}
 .prev-title{font-family:var(--font-title);font-size:.95rem;color:var(--cream);margin-bottom:6px;}
 .prev-desc{font-size:.76rem;color:var(--gray);line-height:1.7;}
@@ -600,6 +602,31 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
 .chat-send:disabled{background:rgba(200,168,75,.3);cursor:not-allowed;}
 
 @keyframes fadeInOv{from{opacity:0}to{opacity:1}}
+
+/* ══ 좌석·룸 탭 ══ */
+.room-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:40px;}
+.room-sum-card{text-align:center;padding:22px 12px;background:rgba(200,168,75,.06);border:1px solid rgba(200,168,75,.2);border-radius:12px;}
+.room-sum-num{display:block;font-family:var(--font-title);font-size:2.2rem;font-weight:900;color:var(--primary);}
+.room-sum-lbl{display:block;font-size:.72rem;color:var(--gray);margin-top:4px;letter-spacing:.06em;}
+.room-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+.room-card{position:relative;background:rgba(255,255,255,.03);border:1px solid rgba(200,168,75,.16);border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:8px;}
+.room-card.hot{border-color:rgba(200,168,75,.55);background:rgba(200,168,75,.07);}
+.room-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.room-name{font-family:var(--font-title);font-size:1.05rem;font-weight:700;color:var(--cream);}
+.room-ico{font-size:1.5rem;}
+.room-cnt{font-size:.72rem;color:var(--primary);font-weight:700;letter-spacing:.04em;}
+.room-desc{font-size:.8rem;color:rgba(245,240,232,.75);line-height:1.75;}
+.room-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+.room-tag{font-size:.66rem;padding:3px 9px;border-radius:20px;background:rgba(200,168,75,.12);color:var(--primary-lt);border:1px solid rgba(200,168,75,.22);}
+.up-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+.up-card{background:rgba(200,168,75,.05);border:1px solid rgba(200,168,75,.18);border-radius:12px;padding:20px 16px;text-align:center;display:flex;flex-direction:column;gap:6px;}
+.up-card.hot{border-color:rgba(200,168,75,.5);background:rgba(200,168,75,.09);}
+.up-ico{font-size:1.6rem;}
+.up-name{font-family:var(--font-title);font-size:.95rem;color:var(--cream);font-weight:700;}
+.up-price{font-family:var(--font-title);font-size:1.35rem;color:var(--primary);font-weight:900;}
+.up-price small{font-size:.7rem;color:var(--gray);font-weight:400;}
+.up-desc{font-size:.74rem;color:rgba(245,240,232,.7);line-height:1.7;}
+.room-note{margin-top:28px;padding:16px 18px;background:rgba(200,168,75,.05);border:1px solid rgba(200,168,75,.18);border-radius:10px;font-size:.8rem;color:rgba(245,240,232,.8);line-height:1.9;}
 </style>
   <script type="text/javascript" src="https://ua.talk.naver.com/dist/sdk.js"></script>
 </head>
@@ -609,7 +636,7 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
 <header>
   <a href="#" class="h-logo" onclick="showTab('home');return false;">
     오빠피씨방
-    <small>OPPA PC BANG · BUPYEONG 6F</small>
+    <small>오빠PC에서 만나요 · BUPYEONG</small>
   </a>
 
   <!-- 버전 선택기 -->
@@ -627,6 +654,7 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
 <!-- 탭 네비게이션 -->
 <nav class="tab-nav" id="tabNav">
   <button class="tab-btn on" onclick="showTab('home')">🏯 홈</button>
+  <button class="tab-btn" onclick="showTab('rooms')">🚪 좌석 · 룸</button>
   <button class="tab-btn" onclick="showTab('facility')">⚡ 시설</button>
   <button class="tab-btn" onclick="showTab('menu')">🍳 메뉴</button>
   <button class="tab-btn" onclick="showTab('ticket')">💰 요금제</button>
@@ -646,16 +674,16 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
       <div class="hero-badge" id="heroBadge">조선 제일의 피씨방</div>
       <div class="hero-title">오빠피씨방</div>
       <span class="hero-ver" id="heroVer">ver. 사극</span>
-      <p class="hero-sub">단돈 한 냥에 경복궁처럼 — 부평 최고급 시설을 가장 저렴하게 즐기시옵소서</p>
+      <p class="hero-sub"><strong>500평</strong> · 기존 매장의 4배 규모 · <strong>전국 최대 룸 80개</strong>로 새 궁궐을 지었사옵니다<br>부평 최고급 시설을 가장 저렴하게 즐기시옵소서</p>
       <div class="hero-stats">
-        <div><span class="stat-num">3,000</span><span class="stat-lbl">무한리필 음료 (원)</span></div>
+        <div><span class="stat-num">80</span><span class="stat-lbl">전국 최대 룸 (개)</span></div>
+        <div><span class="stat-num">249</span><span class="stat-lbl">전체 좌석</span></div>
+        <div><span class="stat-num">4,000</span><span class="stat-lbl">무한리필 음료 (원)</span></div>
+        <div><span class="stat-num">9CH</span><span class="stat-lbl">OTT 무료</span></div>
         <div><span class="stat-num">1Hr</span><span class="stat-lbl">신규가입 무료쿠폰</span></div>
-        <div><span class="stat-num">3H+</span><span class="stat-lbl">무료주차 제공</span></div>
-        <div><span class="stat-num">6CH</span><span class="stat-lbl">모든 OTT 무료</span></div>
-        <div><span class="stat-num">4,000h</span><span class="stat-lbl">매달 쿠폰 지급</span></div>
       </div>
-      <button class="btn-gold" onclick="showTab('facility')">🏯 매장 둘러보기</button>
-      <p class="hero-loc"><strong>부평 번화가</strong> 메인거리 중앙 · <strong>6층</strong></p>
+      <button class="btn-gold" onclick="showTab('rooms')">🚪 좌석 · 룸 둘러보기</button>
+      <p class="hero-loc"><strong>부평 번화가</strong> 가장 붐비는 거리 · <strong>스타빠루뚜 지하1층</strong> (1층 입구)</p>
     </div>
 
     <div class="wrap" style="padding-top:0;">
@@ -668,7 +696,7 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
         <div class="prev-card" onclick="showTab('menu')">
           <span class="prev-icon">🍳</span>
           <div class="prev-title">메뉴</div>
-          <div class="prev-desc">간장계란밥 2,500원 · 무한리필 음료 3,000원 · 수제 케이크 · 블루보틀 커피</div>
+          <div class="prev-desc">간장계란밥 2,500원 · 무한리필 음료 4,000원 · 수제 소스 덮밥 · 테라로사 커피</div>
           <span class="prev-link">메뉴 전체 보기 →</span>
         </div>
         <div class="prev-card" onclick="showTab('ticket')">
@@ -689,16 +717,16 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
           <div class="prev-desc">매달 롤·배그·FC온라인 대회 · 미션 75개 · 이기면 무료 시간</div>
           <span class="prev-link">이벤트 전체 보기 →</span>
         </div>
-        <div class="prev-card" onclick="showTab('feedback')">
-          <span class="prev-icon">💡</span>
-          <div class="prev-title">숏츠 아이디어</div>
-          <div class="prev-desc">아이디어 채택 시 10시간 이용권 증정 · 당신의 아이디어가 실제 영상으로</div>
-          <span class="prev-link" style="color:#e8c96a;">10시간 쿠폰 받기 →</span>
+        <div class="prev-card" onclick="showTab('rooms')">
+          <span class="prev-icon">🚪</span>
+          <div class="prev-title">좌석 · 룸</div>
+          <div class="prev-desc">1인 VIP룸 · 2인 커플룸 · 3·4인룸 · 팀룸 · OTT룸 — 전국 최대 룸 80개</div>
+          <span class="prev-link" style="color:#e8c96a;">룸 둘러보기 →</span>
         </div>
         <div class="prev-card" onclick="showTab('location')">
           <span class="prev-icon">📍</span>
           <div class="prev-title">오시는 길</div>
-          <div class="prev-desc">인천 부평 번화가 메인거리 중앙 · 6층 · 24시간 운영</div>
+          <div class="prev-desc">부평문화로80번길 16 · 스타빠루뚜 지하1층 (1층 입구) · 24시간 운영</div>
           <span class="prev-link">지도 보기 →</span>
         </div>
       </div>
@@ -735,6 +763,30 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
     </div>
   </div>
 
+  <!-- 좌석·룸 탭 -->
+  <div class="tab-panel" id="panel-rooms">
+    <div class="wrap">
+      <div class="sec-hdr">
+        <span class="sec-tag">SEATS &amp; ROOMS</span>
+        <h2>전국 최대<br><em>룸 80개</em></h2>
+        <p class="sec-desc">500평, 기존 매장의 4배 넓이에 좌석은 2배만 — 남는 공간은 모두 손님의 편안함에 썼사옵니다</p>
+      </div>
+      <div class="room-sum">
+        <div class="room-sum-card"><span class="room-sum-num">249</span><span class="room-sum-lbl">전체 좌석</span></div>
+        <div class="room-sum-card"><span class="room-sum-num">80</span><span class="room-sum-lbl">룸</span></div>
+        <div class="room-sum-card"><span class="room-sum-num">7</span><span class="room-sum-lbl">OTT룸</span></div>
+        <div class="room-sum-card"><span class="room-sum-num">500평</span><span class="room-sum-lbl">전국 TOP5 규모</span></div>
+      </div>
+      <div class="room-grid" id="roomGrid">
+        <!-- JS로 렌더링 -->
+      </div>
+      <div class="room-note">
+        🔇 룸 칸막이는 유리 대신 <strong>금속 메쉬</strong>로 만들어 답답하지 않고 환기가 잘 되옵니다 · 룸마다 문이 있사옵니다<br>
+        💰 기본 요금은 그대로, 룸을 고르시면 <strong>시간당 300원</strong>만 더하시면 되옵니다 (요금제 탭 참고)
+      </div>
+    </div>
+  </div>
+
   <!-- 시설 탭 -->
   <div class="tab-panel" id="panel-facility">
     <div class="wrap">
@@ -747,12 +799,12 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
       <div class="value-banner">
         <div class="vb-left">
           <div class="vb-title">💎 최고급 시설</div>
-          <div class="vb-desc">래피드 트리거 · VOG 독립구동 · 유료게임 중복 실행<br>전문 청소업체 · 서빙 로봇 · 6층 탁트인 뷰</div>
+          <div class="vb-desc">룸 80개 · 래피드 트리거 · 전 좌석 모니터 암 · 유료게임 중복 실행<br>OTT룸 · 서빙 로봇 · 청소 로봇 · 전문 청소업체</div>
         </div>
         <div class="vb-divider">×</div>
         <div class="vb-right">
           <div class="vb-title">💰 최고의 가성비</div>
-          <div class="vb-desc">🥤 무한리필 음료 단돈 <span style="color:rgba(245,240,232,.9);font-weight:600;">3,000원</span> — 퇴실할 때까지 무제한<br>신규가입 1시간 무료 · 매달 <span style="color:rgba(245,240,232,.9);font-weight:600;">4,000시간+</span> 쿠폰 지급</div>
+          <div class="vb-desc">🥤 무한리필 음료 단돈 <span style="color:rgba(245,240,232,.9);font-weight:600;">4,000원</span> — 퇴실할 때까지 무제한<br>신규가입 1시간 무료 · 매달 <span style="color:rgba(245,240,232,.9);font-weight:600;">4,000시간+</span> 쿠폰 지급</div>
         </div>
         <div class="vb-crown">👑<br><span>이 두 가지를<br>동시에</span></div>
       </div>
@@ -794,7 +846,7 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
       <div class="sec-hdr">
         <span class="sec-tag">PRICING</span>
         <h2>오빠피씨<br><em>이용요금</em></h2>
-        <p class="sec-desc">신규 가입 즉시 1시간 무료 · 현금 1만원 = 11시간</p>
+        <p class="sec-desc">기본 요금은 그대로 — 원하는 혜택만 골라 더하시옵소서<br>신규 가입 즉시 1시간 무료 · 현금 1만원 = 11시간</p>
       </div>
       <div id="ticketContent"></div>
     </div>
@@ -854,7 +906,7 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
               <div class="ccode" id="sitcomCode">IDEA-000000</div>
               <div class="cinfo">채택 확정 후 카운터에 제시하시옵소서</div>
             </div>
-            <div class="cbot">🏯 오빠피씨방 · 부평 번화가 중앙 · 6층</div>
+            <div class="cbot">🏯 오빠피씨방 · 부평 스타빠루뚜 지하1층</div>
           </div>
         </div>
       </div>
@@ -941,16 +993,16 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
       </div>
       <div class="loc-grid">
         <div>
-          <p class="loch3">부평 번화가<br>메인거리 중심이옵니다</p>
-          <div class="locrow"><span class="locico">📍</span><div class="loctxt"><h4>주소</h4><p>인천광역시 부평구 (부평 번화가 메인거리 중앙 · 6층)</p></div></div>
-          <div class="locrow"><span class="locico">🚇</span><div class="loctxt"><h4>지하철</h4><p>1호선 · 7호선 부평역</p><span>부평 번화가 메인거리 중앙 · 도보 약 10분</span></div></div>
+          <p class="loch3">부평 번화가<br>가장 붐비는 거리이옵니다</p>
+          <div class="locrow"><span class="locico">📍</span><div class="loctxt"><h4>주소</h4><p>인천 부평구 부평문화로80번길 16 스타빠루뚜 지하1층</p><span>구 메이드빈 자리 · 1층 입구로 바로 내려오시옵소서</span></div></div>
+          <div class="locrow"><span class="locico">🚇</span><div class="loctxt"><h4>지하철</h4><p>1호선 · 인천1호선 부평역</p><span>부평 번화가 · 도보 약 10분</span></div></div>
           <div class="locrow"><span class="locico">🕐</span><div class="loctxt"><h4>운영시간</h4><p>24시간 연중무휴</p><span>청소년은 밤 10시 이후 이용 불가</span></div></div>
           <div class="park-box">
             <div class="park-title">🚗 주차 안내</div>
             <div class="park-rows">
-              <div class="park-row park-free"><span class="park-ico">✅</span><div><strong>3시간 이상 이용 시 주차 무료 (갈 때까지)</strong><p>카운터에서 주차 등록 도와드립니다</p></div></div>
+              <div class="park-row park-free"><span class="park-ico">✅</span><div><strong>3시간 이상 이용 시 주차 무료 (갈 때까지)</strong><p>카운터 또는 메뉴판 '무료주차 등록'으로 등록하시옵소서</p></div></div>
+              <div class="park-row"><span class="park-ico">🏢</span><div><strong>매장과 같은 건물 — 스타빠루뚜</strong><p>네비 주소: 인천 부평구 부평문화로80번길 16 · 주차 후 바로 매장으로</p></div></div>
               <div class="park-row park-warn"><span class="park-ico">⚠️</span><div><strong>리프트 주차장 — 대형 SUV 입차 불가</strong><p>차량 크기 확인 후 이용 부탁드립니다</p></div></div>
-              <div class="park-row"><span class="park-ico">📍</span><div><strong>주차장 위치 — 스타빠루뚜 건물 (별도 건물)</strong><p>네비 주소: 인천 부평동 201-13 · 주차 후 매장까지 도보 3분</p></div></div>
             </div>
           </div>
         </div>
@@ -958,14 +1010,14 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
           <div class="mapbox">
             <div class="mappin">🏯</div>
             <div class="mapname">오빠피씨방</div>
-            <div class="mapaddr">인천 부평구 시장로 19<br>부평 번화가 메인거리 중앙 · 6층</div>
-            <a href="https://map.naver.com/p/search/인천%20부평구%20시장로%2019" target="_blank" class="mapbtn">매장 지도 보기 →</a>
+            <div class="mapaddr">인천 부평구 부평문화로80번길 16<br>스타빠루뚜 지하1층 · 1층 입구</div>
+            <a href="https://map.naver.com/p/search/인천%20부평구%20부평문화로80번길%2016" target="_blank" class="mapbtn">매장 지도 보기 →</a>
           </div>
           <div class="mapbox">
-            <div class="mappin">🚗</div>
-            <div class="mapname">주차장 (스타빠루뚜 건물)</div>
-            <div class="mapaddr">인천 부평동 201-13<br>주차 후 매장까지 도보 3분 · 리프트 주차장</div>
-            <a href="https://map.naver.com/p/search/인천%20부평동%20201-13" target="_blank" class="mapbtn" style="background:rgba(200,168,75,.3);color:var(--cream);">주차장 지도 보기 →</a>
+            <div class="mappin">💬</div>
+            <div class="mapname">매장 문의</div>
+            <div class="mapaddr">네이버 톡톡으로 편하게 물어보시옵소서<br>24시간 운영</div>
+            <a href="https://talk.naver.com/w4hxwq" target="_blank" class="mapbtn" style="background:rgba(200,168,75,.3);color:var(--cream);">톡톡으로 문의하기 →</a>
           </div>
         </div>
       </div>
@@ -1015,7 +1067,7 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
               <button class="tag" data-v="모니터암">🖥️ 모니터 암</button>
               <button class="tag" data-v="청결">✨ 매장 청결</button>
               <button class="tag" data-v="화장실">🚻 화장실</button>
-              <button class="tag" data-v="뷰">🌇 6층 뷰</button>
+              <button class="tag" data-v="룸">🚪 룸</button>
               <button class="tag" data-v="간장계란밥">🍳 간장계란밥</button>
               <button class="tag" data-v="서빙로봇">🤖 서빙 로봇</button>
               <button class="tag" data-v="이벤트">🏆 이벤트·대회</button>
@@ -1074,7 +1126,7 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
                 <div class="ccode" id="ccode">IDEA-000000</div>
                 <div class="cinfo">이 화면을 캡처하시어 보관해주시옵소서<br>채택 연락 후 카운터에 제시하시옵소서<small>채택 확정 후 1회 사용 가능 · 유효기간 60일</small></div>
               </div>
-              <div class="cbot">🏯 오빠피씨방 · 부평 번화가 중앙 · 6층</div>
+              <div class="cbot">🏯 오빠피씨방 · 부평 스타빠루뚜 지하1층</div>
             </div>
           </div>
         </div>
@@ -1086,8 +1138,9 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
 
 <footer>
   <div class="ftlogo">오빠피씨방</div>
-  <div class="ftsub">OPPA PC BANG · 조선 제일의 피씨방 · BUPYEONG 6F</div>
+  <div class="ftsub">오빠PC에서 만나요 · 조선 제일의 피씨방 · BUPYEONG</div>
   <div class="ftlinks">
+    <a href="#" onclick="showTab('rooms');return false;">좌석·룸</a>
     <a href="#" onclick="showTab('facility');return false;">시설</a>
     <a href="#" onclick="showTab('menu');return false;">메뉴</a>
     <a href="#" onclick="showTab('ticket');return false;">요금제</a>
@@ -1096,7 +1149,7 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
     <a href="#" onclick="showTab('feedback');return false;">피드백</a>
     <a href="https://www.instagram.com" target="_blank">인스타그램</a>
   </div>
-  <div class="ftcopy">© 2026 오빠피씨방 · 인천 부평 번화가 중앙 · 6층</div>
+  <div class="ftcopy">© 2026 오빠피씨방 (오빠PC에서 만나요) · 인천 부평구 부평문화로80번길 16 스타빠루뚜 지하1층</div>
 </footer>
 
 <script>
@@ -1107,29 +1160,41 @@ const DATA = {
 
   // ── 시설 (추가하면 자동으로 카드 생성)
   facility: [
+    {ico:'🚪', title:'전국 최대 룸 80개', desc:'1인 VIP룸부터 2인 커플룸, 3·4인룸, 5~6인 팀룸, OTT룸까지. 500평, 기존 매장의 4배 넓이에 좌석은 2배만 늘려 남는 공간을 모두 손님의 편안함에 썼사옵니다.', pt:'↑ 좌석 · 룸 탭에서 자세히'},
+    {ico:'📺', title:'OTT룸 7개 (65인치 미니LED)', desc:'65인치 미니LED TV로 OTT를 보고, 같은 화면으로 PC 게임까지 즐기는 커플 전용 룸이옵니다. 피씨방 음식도 그대로 주문해 드실 수 있사옵니다.', pt:'↑ 시간당 10,000원 (PC 요금 포함)'},
     {ico:'⚡', title:'전 좌석 래피드 트리거 키보드', desc:'살짝만 닿아도 즉각 반응하는 신묘한 건반이옵니다. 다른 피씨방은 꾹 눌러야 하지만 여기선 생각만 해도 반응하옵니다. FPS 승패가 여기서 갈리옵니다.', pt:'↑ 전 좌석 기본 장착'},
     {ico:'🖥️', title:'전 좌석 모니터 암', desc:'내 눈높이에 맞게 위아래·좌우 자유롭게 조절 가능하옵니다. 목이 꺾이지 않사옵니다. 장시간 게임해도 편안한 자세를 유지하옵니다.', pt:'↑ 인체공학적 설계'},
-    {ico:'💻', title:'VOG 독립 구동 시스템', desc:'서버 공유 방식이 아닌 독립 구동이옵니다. 다른 손님이 무거운 게임을 해도 내 화면에 영향이 없사옵니다. 렉 없는 쾌적한 프레임을 보장하옵니다.', pt:'↑ 하늘의 목소리가 지키옵니다'},
-    {ico:'🥤', title:'무한리필 음료', desc:'단돈 3,000원에 퇴실할 때까지 무제한이옵니다. 펩시제로 등 12종 음료와 얼음 포함. 온 조선이 이 소문에 몰려오고 있사옵니다.', pt:'↑ 3,000원 · 12종 · 무제한'},
-    {ico:'✨', title:'전문 청소업체 관리', desc:'알바생이 아닌 전문 청소업체가 정기 관리하옵니다. 화장실도 예쁘고 깔끔하며 오픈 주방은 흠 잡을 데가 없사옵니다. 특히 여성 손님들의 극찬이 이어지옵니다.', pt:'↑ 여성 손님 극찬 1위'},
-    {ico:'🤖', title:'서빙 로봇 (방자 로봇)', desc:'귀여운 서빙 로봇이 음식을 배달하옵니다. 쇠로 만든 방자가 열심히 일하고 있사옵니다. 주문 후 자리에서 기다리시면 되옵니다.', pt:'↑ 자리 서빙 운영 중'},
-    {ico:'🌇', title:'6층 탁 트인 부평 뷰', desc:'창문 필름을 없앤 탁 트인 6층 전망이옵니다. 답답한 지하 피씨방 느낌이 없사옵니다. 스카이라운지 감성으로 데이트 코스로도 완벽하옵니다.', pt:'↑ 스카이라운지 감성'},
-    {ico:'🖨️', title:'문서작업 · 프린터 · 스캔 완비', desc:'인쇄 · 스캔 · 문서작업 모두 가능하옵니다. 최고급 프린터 완비로 급한 출력도 걱정 없이 해결하시옵소서.', pt:'↑ 업무도 오빠피씨에서'},
-    {ico:'💻', title:'PC 사양', desc:'CPU: Intel i5-14400F · GPU: RTX 5060 · RAM: 32GB. 2025년 최신 사양으로 업그레이드! VOG 독립 구동으로 옆 자리 눈치 없이 쾌적하게 즐기시옵소서.', pt:'↑ 전 좌석 동일 사양 (2025 업그레이드)'},
-    {ico:'🖥️', title:'다양한 모니터 라인업', desc:'32인치 165Hz · 벤큐 27인치 144Hz · 벤큐 27인치 240Hz · 알파스캔 27인치 QHD 165Hz. 게임 장르에 맞게 골라 앉는 재미가 있사옵니다.', pt:'↑ 장르별 최적화'},
+    {ico:'💻', title:'PC 사양', desc:'CPU: Intel i5-14400F · GPU: RTX 5060 · RAM: 32GB. 최신 게임도 옆 자리 눈치 없이 쾌적하게 즐기시옵소서.', pt:'↑ 고사양 PC를 전 좌석에서'},
+    {ico:'🖥️', title:'좌석별 모니터', desc:'공용석은 LG 32인치 대화면, 1인 VIP룸은 샤오미 게이밍 27인치(G Pro 27i), 룸은 27인치 게이밍 모니터. 앉는 자리마다 어울리는 화면을 갖추었사옵니다.', pt:'↑ 좌석 유형별 최적화'},
+    {ico:'🥤', title:'무한리필 음료 · 셀프바', desc:'단돈 4,000원에 퇴실할 때까지 무제한이옵니다. 새 매장은 셀프 음료 코너를 더 넓혀 원하는 음료와 얼음을 마음껏 가져다 드시옵소서.', pt:'↑ 4,000원 · 퇴실까지 무제한'},
+    {ico:'📺', title:'OTT 9채널 무료', desc:'넷플릭스 · 디즈니+ · 티빙 · 애플TV+ · 왓챠 · 웨이브온 · 아마존 프라임비디오 · 아이치이 · 넷플레이까지. 별도 구독 없이 자리에서 바로 시청 가능하옵니다.', pt:'↑ 추가 요금 없음'},
     {ico:'🎮', title:'유료게임 중복 실행 가능', desc:'리니지 두 개 켜놓고 FC온라인에 롤까지! 게임사가 달라도 동시 실행 가능하옵니다. 이런 환경을 지원하는 피씨방은 극히 드물사옵니다.', pt:'↑ 타 매장 대부분 불가'},
-    {ico:'🚗', title:'3시간 이상 이용 시 주차 무료', desc:'부평에서 갈 때까지 주차가 무료인 곳은 여기뿐이옵니다. 네비 주소 부평동 201-13 (스타빠루뚜 건물) · 주차 후 도보 3분. 단, 리프트 주차장으로 대형 SUV는 입차 불가이옵니다.', pt:'↑ 부평 유일 무료 주차'},
-    {ico:'🎂', title:'카페 수준의 케이크 · 디저트', desc:'딸기·치즈·초코 카페형 케이크와 블루보틀 원두커피를 PC방에서 즐기옵소서. 조명 좋은 6층 뷰와 함께라면 데이트 코스로도 완벽하옵니다.', pt:'↑ PC방 데이트 코스 1순위'},
-    {ico:'📺', title:'모든 OTT 무료 시청', desc:'넷플릭스 · 디즈니+ · 티빙 · 애플TV+ · 아마존 프라임 · iQIYI(아이치이)까지. 별도 구독 없이 모든 OTT를 자리에서 바로 시청 가능하옵니다.', pt:'↑ 모든 OTT 무료 · 추가비용 없음'},
+    {ico:'🤖', title:'서빙 로봇 · 청소 로봇', desc:'주문한 음식은 서빙 로봇이 복도까지 가져다 드리고, 매장 바닥은 자율주행 청소 로봇이 쉬지 않고 닦사옵니다. 쇠로 만든 방자들이 열심히 일하고 있사옵니다.', pt:'↑ 게임 중단 없이 편하게'},
+    {ico:'✨', title:'전문 청소업체 관리', desc:'알바생 청소가 아닌 전문 청소업체가 관리하옵니다. 특히 화장실은 여성 손님들이 극찬하시는 오빠피씨의 자부심이옵니다.', pt:'↑ 여성 손님 극찬 1위'},
+    {ico:'🚬', title:'흡연실 · 전자담배 흡연실', desc:'매장 곳곳에 흡연실을 여러 곳 두었고, 전자담배 전용 흡연실도 따로 마련하였사옵니다. 멀리 나가지 않아도 되옵니다.', pt:'↑ 흡연 손님도 편하게'},
+    {ico:'🖨️', title:'문서작업 · 프린터 · 스캔 완비', desc:'인쇄 · 스캔 · 문서작업 모두 가능하옵니다. 급한 출력도 걱정 없이 해결하시옵소서.', pt:'↑ 업무도 오빠피씨에서'},
+    {ico:'🚗', title:'3시간 이상 이용 시 주차 무료', desc:'매장이 있는 스타빠루뚜 건물에 바로 주차하시면 되옵니다. 3시간 이상 이용하시면 갈 때까지 무료이옵니다. 단, 리프트 주차장이라 대형 SUV는 입차 불가이옵니다.', pt:'↑ 같은 건물 주차'},
+  ],
+
+  // ── 좌석·룸 (추가하면 카드 생성)
+  rooms: [
+    {ico:'🪑', name:'공용석', cnt:'67석', desc:'LG 32인치 대화면 모니터와 래피드 트리거 키보드. 친구와 나란히 앉아 즐기기 좋은 넓은 홀 좌석이옵니다.', tags:['32인치','기본 요금']},
+    {ico:'👑', name:'1인 VIP룸', cnt:'11실', desc:'혼자 조용히 집중하고 싶은 손님을 위한 1인 전용 룸. 샤오미 게이밍 27인치 모니터를 갖춘 VIP 좌석이옵니다.', tags:['1인 전용','샤오미 27인치'], hot:true},
+    {ico:'💑', name:'2인 커플룸', cnt:'33실 · 66석', desc:'둘만의 공간에서 나란히 게임하는 커플·친구 전용 룸이옵니다.', tags:['2인','데이트']},
+    {ico:'👥', name:'3인룸', cnt:'17실 · 51석', desc:'셋이 함께 파티 게임을 즐기기 딱 좋은 룸이옵니다.', tags:['3인','파티 게임']},
+    {ico:'🎯', name:'4인룸', cnt:'6실 · 24석', desc:'스쿼드 게임 4인 파티를 위한 룸. 마음껏 소리 내며 즐기시옵소서.', tags:['4인','스쿼드']},
+    {ico:'🏆', name:'팀룸', cnt:'5실 · 30석', desc:'5~6인이 함께 쓰는 대형 룸. 내전·팀 연습·단체 방문에 안성맞춤이옵니다.', tags:['5~6인 이용','단체'], hot:true},
+    {ico:'📺', name:'OTT룸', cnt:'7실', desc:'65인치 미니LED TV로 OTT 시청과 PC 게임을 한 화면에서. 피씨방 음식도 주문해 드시는 커플 전용 룸이옵니다.', tags:['커플 전용','65인치','시간당 10,000원 · PC 요금 포함'], hot:true},
   ],
 
   // ── 메뉴 (카테고리별로 추가)
   menu: [
     { cat:'👨‍🍳 사장님 추천', items:[
       {name:'매콤명란마요덮밥', desc:'매콤하고 고소한 명란마요 소스\n밥도둑 시그니처 메뉴', price:'5,500원', badge:'🔥 사장님 픽'},
-      {name:'도시락 세트', desc:'닭발·삼겹살 도시락 전 메뉴 추천\n3시간 쿠폰 증정 이벤트 진행 중!', price:'12,500원~', badge:'🎟️ 3시간 쿠폰 증정'},
-      {name:'수제소스 쌀떡꼬치', desc:'직접 만든 수제소스를 얹은 쌀떡꼬치\n쫀득하고 매콤달콤한 간식', price:'2,000원', badge:'⭐ 인기'},
-      {name:'카다이프 새우 계란간장밥', desc:'바삭한 카다이프 새우와 계란 간장밥의 조합\n오빠피씨 시그니처 특선 메뉴', price:'6,500원', badge:'✨ 특선'},
+      {name:'도시락', desc:'직화 무뼈닭발 · 삼겹살 · 참숯직화 곱창\n계란찜과 함께 든든한 한 끼', price:'13,500원~', badge:'🍱 든든한 한 끼'},
+      {name:'수제소스 쌀떡꼬치 (2개)', desc:'사장님이 떡집에서 직접 받아오는 떡\n직접 만든 수제소스로 매콤달콤', price:'1,500원', badge:'⭐ 인기'},
+      {name:'카다이프 새우 계란간장밥', desc:'계란간장밥에 바삭한 카다이프 왕새우튀김 2개\n오빠피씨 시그니처 특선 메뉴', price:'6,500원', badge:'✨ 특선'},
+      {name:'돈까스카레덮밥', desc:'시그니처 일식카레에\n바삭한 돈까스를 올린 카레덮밥', price:'9,900원', badge:'🍛 신메뉴'},
     ]},
     { cat:'🍳 시그니처 푸드', items:[
       {name:'추억의 계란 간장밥', desc:'특등급 찹쌀 · 무항생제 계란\n방앗간 직짜 참기름', price:'2,500원', badge:'🏆 시그니처'},
@@ -1139,16 +1204,16 @@ const DATA = {
 
     ]},
     { cat:'🥤 음료 · 디저트', items:[
-      {name:'무한리필 음료', desc:'펩시제로 등 12종 + 얼음\n퇴실할 때까지 무제한', price:'3,000원', badge:'🔥 만족도 1위'},
-      {name:'블루보틀 아메리카노', desc:'프리미엄 블루보틀 원두\n카페 절반 가격에 즐기기', price:'2,800원'},
-      {name:'카페형 케이크', desc:'딸기·치즈·초코 등 다양한 종류\n데이트 코스 완성', price:'5,500원~'},
+      {name:'무한리필 음료', desc:'더 넓어진 셀프 음료 코너 + 얼음\n퇴실할 때까지 무제한', price:'4,000원', badge:'🔥 매출 1위 시그니처'},
+      {name:'테라로사 아메리카노', desc:'카페에서 6,500원 하는 테라로사 원두\n자판기에서 직접 뽑아 드시옵소서', price:'3,000원'},
+      {name:'제주 말차 더블 치즈 케이크', desc:'쌉싸름한 말차와 꾸덕한 치즈의 만남\n한 조각으로 진한 만족감', price:'9,000원'},
       {name:'하겐다즈 스틱바', desc:'초코·쿠키앤크림 등 4종\n프리미엄 아이스크림', price:'6,900원'},
     ]},
     { cat:'🍟 간식 · 분식', items:[
-      {name:'수제소세지', desc:'육즙 가득 수제 소세지\n오빠피씨 픽 간식', price:'3,000원', badge:'⭐ BEST'},
+      {name:'수제소시지', desc:'육즙 가득 수제 소시지\n소스 없이 본연의 맛으로', price:'3,000원', badge:'⭐ BEST'},
       {name:'안흥찐빵', desc:'정통 안흥 찐빵 2개\n달콤하고 촉촉', price:'2,700원'},
-      {name:'수제 갈릭 러스크', desc:'바삭하고 고소한 수제 러스크\n커피와 찰떡궁합', price:'2,500원'},
-      {name:'소떡소떡', desc:'소세지 + 떡꼬치 황금 조합\n언제나 인기 간식', price:'3,000원'},
+      {name:'수제 갈릭 러스크', desc:'바삭하고 고소한 수제 러스크\n커피와 찰떡궁합', price:'3,000원'},
+      {name:'소떡소떡', desc:'소시지 + 떡꼬치 황금 조합\n언제나 인기 간식', price:'3,000원'},
     ]},
   ],
 
@@ -1163,15 +1228,15 @@ const DATA = {
   // ── 이벤트 (추가하면 카드 생성)
   events: [
     // ─ 대회
-    {type:'tournament', date:'2026년 3월', title:'🏆 리그 오브 레전드 월간 대회', game:'LOL',
+    {type:'tournament', date:'매월 진행', title:'🏆 리그 오브 레전드 월간 대회', game:'LOL',
      desc:'누적 승리 TOP 랭킹 대결. 이번 달 가장 많이 이긴 소환사가 왕이옵니다.',
      prizes:[{rank:'🥇 1위','val':'10시간 쿠폰'},{rank:'🥈 2위',val:'3시간 쿠폰'},{rank:'🥉 3~10위',val:'1시간 쿠폰'},{rank:'🎖 11위~',val:'10분 쿠폰'}],
      active:true},
-    {type:'tournament', date:'2026년 3월', title:'🔫 배틀그라운드 월간 대회', game:'BATTLE_GROUND',
+    {type:'tournament', date:'매월 진행', title:'🔫 배틀그라운드 월간 대회', game:'BATTLE_GROUND',
      desc:'누적 플레이 시간 TOP 랭킹. 래피드 트리거로 더 오래, 더 멀리 살아남으시옵소서.',
      prizes:[{rank:'🥇 1위',val:'5시간 쿠폰'},{rank:'🥈 2위',val:'2시간 쿠폰'},{rank:'🎖 3위~',val:'10분 쿠폰'}],
      active:true},
-    {type:'tournament', date:'2026년 3월', title:'⚽ FC온라인 월간 대회', game:'FC_ONLINE',
+    {type:'tournament', date:'매월 진행', title:'⚽ FC온라인 월간 대회', game:'FC_ONLINE',
      desc:'누적 플레이 시간 TOP 랭킹. 매월 새로운 시즌이 열리오니 놓치지 마시옵소서.',
      prizes:[{rank:'🥇 1위',val:'5시간 쿠폰'},{rank:'🥈 2위',val:'2시간 쿠폰'},{rank:'🎖 3위~',val:'10분 쿠폰'}],
      active:true},
@@ -1195,10 +1260,9 @@ const DATA = {
 
   // ── 후기 (추가하면 자동으로 무한 스크롤에 포함)
   reviews: [
-    {stars:5, text:'"무한리필 음료가 진짜인지 의심해서 10잔 넘게 마셔봤는데 진짜였사옵니다. 3,000원에 이게 말이 되옵니까."', author:'단골 손님', sub:'부평 거주'},
+    {stars:5, text:'"무한리필 음료가 진짜인지 의심해서 10잔 넘게 마셔봤는데 진짜였사옵니다. 이 가격에 이게 말이 되옵니까."', author:'단골 손님', sub:'부평 거주'},
     {stars:5, text:'"PC방에서 화장실을 두 번 갔는데 둘 다 너무 깨끗하고 예뻤어요. 꽃도 있고 향도 좋고... 여기 단골 됐습니다."', author:'여성 손님', sub:'인스타 후기'},
     {stars:5, text:'"래피드 트리거 키보드 처음 써봤는데 진짜 다릅니다. 생각만 해도 반응한다는 게 과장이 아니에요."', author:'발로란트 플레이어', sub:'20대'},
-    {stars:5, text:'"6층 뷰 보면서 게임하니까 기분이 다르옵니다. 답답한 지하 PC방이랑 차원이 달라요."', author:'단골 손님', sub:'남동구 거주'},
     {stars:5, text:'"모니터 암 덕분에 3시간 게임했는데 목이 하나도 안 아팠어요. 다른 피씨방은 이제 못 가겠어요."', author:'게임 마니아', sub:'인스타 댓글'},
     {stars:5, text:'"신규가입하면 1시간 무료라고 해서 반신반의했는데 진짜 그냥 줬습니다. 바로 친구들한테 소문 냈어요."', author:'신규 손님', sub:'20대'},
     {stars:5, text:'"간장계란밥 일본 요리집보다 맛있어요. 2,500원인데 재료가 이렇게 좋을 줄 몰랐습니다."', author:'먹방 단골', sub:'네이버 리뷰'},
@@ -1210,12 +1274,26 @@ const DATA = {
    렌더링 함수
 ══════════════════════════════════════ */
 function renderAll() {
+  renderRooms();
   renderFacility();
   renderMenu();
   renderTicket();
   renderSitcom('all');
   renderEvents();
   renderReviews();
+}
+
+function renderRooms() {
+  document.getElementById('roomGrid').innerHTML =
+    DATA.rooms.map(r=>`
+      <div class="room-card${r.hot?' hot':''}">
+        <div class="room-top">
+          <span class="room-name">${r.ico} ${r.name}</span>
+          <span class="room-cnt">${r.cnt}</span>
+        </div>
+        <div class="room-desc">${r.desc}</div>
+        <div class="room-tags">${r.tags.map(t=>`<span class="room-tag">${t}</span>`).join('')}</div>
+      </div>`).join('');
 }
 
 function renderFacility() {
@@ -1308,10 +1386,33 @@ function renderTicket() {
       <div class="ticket-grid">${mkCards(nonmember,'tag-card','비회원')}</div>
     </div>
     <div class="ticket-section">
-      <div class="ticket-sec-title">🎮 유료게임 추가 차감</div>
-      <div style="background:rgba(200,168,75,.06);border:1px solid rgba(200,168,75,.18);border-radius:10px;padding:20px 24px;font-size:.85rem;color:rgba(245,240,232,.9);line-height:2.2;">
-        유료게임 실행 시 계정 1개당 <strong style="color:var(--primary);font-size:1.1rem;">200원</strong> 추가 차감<br>
-        <span style="background:rgba(200,168,75,.15);border:1px solid rgba(200,168,75,.3);border-radius:6px;padding:4px 10px;font-size:.8rem;color:var(--primary);font-weight:700;">🔥 리니지 두 개 켜놓고 FC온라인에 롤까지 — 게임사 달라도 동시 실행 가능!</span>
+      <div class="ticket-sec-title">✨ 내가 고르는 업그레이드</div>
+      <p style="font-size:.8rem;color:rgba(245,240,232,.7);margin:-4px 0 14px;line-height:1.8;">위 기본 요금 그대로 이용하셔도 되옵니다. 원하시는 혜택만 골라 더하시옵소서.</p>
+      <div class="up-grid">
+        <div class="up-card">
+          <div class="up-ico">🚪</div>
+          <div class="up-name">룸 좌석</div>
+          <div class="up-price">+300원<small> / 시간</small></div>
+          <div class="up-desc">1인 VIP룸 · 2인 커플룸 · 3·4인룸 · 팀룸<br>문 달린 나만의 공간</div>
+        </div>
+        <div class="up-card">
+          <div class="up-ico">🎮</div>
+          <div class="up-name">유료게임</div>
+          <div class="up-price">+300원<small> / 계정 · 시간</small></div>
+          <div class="up-desc">게임사가 달라도 동시 실행 가능<br>리니지 두 개에 FC온라인·롤까지</div>
+        </div>
+        <div class="up-card">
+          <div class="up-ico">🥤</div>
+          <div class="up-name">무한리필 음료</div>
+          <div class="up-price">4,000원<small> / 퇴실까지</small></div>
+          <div class="up-desc">더 넓어진 셀프 음료 코너<br>원하는 음료와 얼음을 마음껏</div>
+        </div>
+        <div class="up-card hot">
+          <div class="up-ico">📺</div>
+          <div class="up-name">OTT룸</div>
+          <div class="up-price">10,000원<small> / 시간 · PC 요금 포함</small></div>
+          <div class="up-desc">커플 전용 · 65인치 미니LED TV<br>OTT 시청과 PC 게임을 한 화면에</div>
+        </div>
       </div>
     </div>`;
 }
@@ -1405,9 +1506,9 @@ function showTab(id) {
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('on'));
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));
   document.getElementById('panel-'+id).classList.add('on');
-  const tabs = ['home','facility','menu','ticket','sitcom','events','reviews','location'];
+  const tabs = ['home','rooms','facility','menu','ticket','sitcom','events','reviews','location'];
   const idx = tabs.indexOf(id);
-  document.querySelectorAll('.tab-btn')[idx].classList.add('on');
+  if (idx >= 0) document.querySelectorAll('.tab-btn')[idx].classList.add('on');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -1418,7 +1519,7 @@ const VERSIONS = {
   '사극': {
     label:'🏯 ver. 사극',
     badge:'조선 제일의 피씨방',
-    sub:'부평에 조선 제일의 피씨방이 열리었사옵니다',
+    sub:'부평에 조선 제일의 피씨방이 더 크게 열리었사옵니다',
     verText:'ver. 사극',
   },
   // '현대': {
@@ -1615,7 +1716,7 @@ renderAll();
 (function() {
   const params = new URLSearchParams(window.location.search);
   const tab = params.get('tab');
-  const validTabs = ['home','facility','menu','ticket','sitcom','events','reviews','location'];
+  const validTabs = ['home','rooms','facility','menu','ticket','sitcom','events','reviews','location'];
   if (tab && validTabs.includes(tab)) showTab(tab);
 })();
 </script>
