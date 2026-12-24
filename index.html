@@ -668,6 +668,20 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
 .job-list li::before{content:'· ';color:var(--primary);}
 .job-apply{margin-top:36px;padding:24px 18px;border:1px solid rgba(200,168,75,.5);border-radius:14px;text-align:center;font-size:.9rem;line-height:1.9;color:var(--cream);}
 .job-apply a{display:inline-block;margin:10px 0;padding:13px 28px;border-radius:8px;background:var(--primary);color:#1a1208;font-weight:700;font-size:1.05rem;text-decoration:none;}
+#job-pop{position:fixed;inset:0;z-index:99997;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.78);}
+#job-pop.show{display:flex;}
+.jp-box{width:100%;max-width:380px;max-height:100%;overflow-y:auto;background:#141009;border:1.5px solid var(--primary);border-radius:16px;text-align:center;word-break:keep-all;color:var(--cream);}
+.jp-in{padding:32px 24px 24px;}
+.jp-in h2{font-size:1.7rem;margin-bottom:18px;}
+.jp-in .job-pay div{padding:14px 6px;font-size:.76rem;}
+.jp-in .job-pay b{font-size:1.25rem;}
+.jp-in p{margin:16px 0 20px;font-size:.92rem;line-height:1.9;}
+.jp-go,.jp-sms{display:block;width:100%;padding:14px;border-radius:8px;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none;}
+.jp-go{background:var(--primary);color:#1a1208;border:0;}
+.jp-sms{margin-top:10px;background:transparent;color:var(--primary-lt);border:1px solid rgba(200,168,75,.5);}
+.jp-foot{display:flex;border-top:1px solid rgba(200,168,75,.25);}
+.jp-foot button{flex:1;padding:14px 6px;background:none;border:0;color:rgba(245,240,232,.85);font-family:inherit;font-size:.86rem;cursor:pointer;}
+.jp-foot button+button{border-left:1px solid rgba(200,168,75,.25);}
 @media(max-width:600px){#panel-jobs .wrap{padding:44px 20px;}.job-pay b{font-size:1.25rem;}.job-bar{font-size:.86rem;padding:13px 14px;}}
 </style>
   <script type="text/javascript" src="https://ua.talk.naver.com/dist/sdk.js"></script>
@@ -1056,11 +1070,11 @@ footer{background:var(--ink);border-top:1px solid rgba(200,168,75,.12);padding:4
         <p class="job-raise">근속 인상: 2년차(만 1년) 13,000원 · 4년차(만 3년) 14,000원</p>
         <h3>모집 시간</h3>
         <div class="job-grid">
-          <div class="job-card"><h4>야간</h4><p><span>1. 토 또는 일 00~10시</span><span>2명 (하루씩)</span></p><p><span>2. 목 00~10시</span><span>1명</span></p><p><span>3. 금 00~10시</span><span>1명</span></p></div>
+          <div class="job-card"><h4>야간</h4><p><span>1. 토 또는 일 00~10시</span><span>2명 (하루씩)</span></p><p><span>2. 목 00~10시</span><span>1명</span></p><p><span>3. 금 00~10시</span><span>1명</span></p><p><span>15. 수 00~10시</span><span>1명</span></p></div>
           <div class="job-card"><h4>월·화<small>이틀 모두 근무</small></h4><p><span>4. 12~19시</span><span>1명</span></p><p><span>5. 17~24시</span><span>1명</span></p><p><span>6. 19~02시</span><span>1명</span></p></div>
-          <div class="job-card"><h4>수·목<small>이틀 모두 근무</small></h4><p><span>7. 12~19시</span><span>1명</span></p><p><span>8. 19~02시</span><span>1명</span></p></div>
+          <div class="job-card"><h4>수·목<small>이틀 모두 근무</small></h4><p><span>7. 12~19시</span><span>1명</span></p><p><span>8. 19~02시</span><span>1명</span></p><p><span>16. 10~17시</span><span>1명</span></p></div>
           <div class="job-card"><h4>금</h4><p><span>9. 12~24시</span><span>1명</span></p><p><span>10. 18~24시</span><span>1명</span></p></div>
-          <div class="job-card"><h4>주말<small>11번은 이틀 모두 근무</small></h4><p><span>11. 토·일 10~16시</span><span>1명</span></p><p><span>12. 토 12~22시</span><span>1명</span></p><p><span>13. 일 14~24시</span><span>1명</span></p><p><span>14. 일 16~02시</span><span>1명</span></p></div>
+          <div class="job-card"><h4>주말<small>11번은 이틀 모두 근무</small></h4><p><span>11. 토·일 10~16시</span><span>1명</span></p><p><span>12. 토 12~22시</span><span>1명</span></p><p><span>13. 일 14~24시</span><span>1명</span></p><p><span>14. 일 16~02시</span><span>1명</span></p><p><span>17. 일 12~24시</span><span>1명</span></p></div>
         </div>
         <ul class="job-list" style="margin-top:14px;">
           <li>10번과 12번을 함께 하실 수 있는 분 우대</li>
@@ -1918,6 +1932,35 @@ renderAll();
   const tab = params.get('tab');
   const validTabs = ['home','rooms','facility','menu','ticket','sitcom','events','reviews','location','jobs'];
   if (tab && validTabs.includes(tab)) showTab(tab);
+})();
+</script>
+
+<!-- ───── 알바 모집 팝업 (모집이 끝나면 이 블록만 지우면 됨) ───── -->
+<div id="job-pop" role="dialog" aria-modal="true" aria-labelledby="jp-title">
+  <div class="jp-box">
+    <div class="jp-in">
+      <h2 id="jp-title">알바 <em>모집 중</em></h2>
+      <div class="job-pay"><div>시급<b>12,000원</b></div><div>22~06시<b>18,000원</b></div></div>
+      <p>주 1~2일 · 평일 / 주말 / 야간<br>만 19세 이상 · 근무 중 식사 제공</p>
+      <button class="jp-go" id="jp-go">모집 시간 보기</button>
+      <a class="jp-sms" href="sms:010-5858-1090">문자 지원 010-5858-1090</a>
+    </div>
+    <div class="jp-foot"><button id="jp-today">오늘 하루 안 보기</button><button id="jp-close">닫기</button></div>
+  </div>
+</div>
+<script>
+(function(){
+  var pop=document.getElementById('job-pop'), KEY='jobPopHide', today=new Date().toDateString(), hidden=false;
+  try{ hidden=localStorage.getItem(KEY)===today; }catch(e){}
+  function close(){ pop.classList.remove('show'); }
+  document.getElementById('jp-close').onclick=close;
+  document.getElementById('jp-today').onclick=function(){ try{ localStorage.setItem(KEY,today); }catch(e){} close(); };
+  document.getElementById('jp-go').onclick=function(){ close(); showTab('jobs'); };
+  pop.addEventListener('click',function(e){ if(e.target===pop) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  if(!hidden && new URLSearchParams(location.search).get('tab')!=='jobs'){
+    pop.classList.add('show'); document.getElementById('jp-go').focus({preventScroll:true});
+  }
 })();
 </script>
 
